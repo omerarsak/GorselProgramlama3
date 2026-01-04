@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlama3.Pages.HomePage"
+             Title="Ana Sayfa">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="16" Spacing="14">
+
+			<Label Text="Görsel Programlama 3"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+			<!-- Yuvarlak Profil Foto (dikey foto için 220 iyi) -->
+			<Border HeightRequest="220"
+                    WidthRequest="220"
+                    StrokeThickness="2"
+                    Stroke="#444"
+                    BackgroundColor="#222"
+                    StrokeShape="Ellipse"
+                    HorizontalOptions="Start">
+				<Image Source="unnamed.jpg"
+                       Aspect="AspectFill" />
+			</Border>
+
+			<!-- Sabit bilgiler -->
+			<Frame Padding="12">
+				<VerticalStackLayout Spacing="8">
+					<Label Text="Ad Soyad: Ömer Faruk Arşak" FontSize="16" />
+					<Label Text="Numara: 23640310035" FontSize="16" />
+					<Label Text="Bölüm: Bilgisayar Mühendisliği" FontSize="16" />
+				</VerticalStackLayout>
+			</Frame>
+
+			<Button Text="Çıkış Yap" Clicked="OnLogoutClicked" />
+
+			<Label Text="Sol üst menüden sayfalar arasında geçiş yapabilirsiniz."
+                   Opacity="0.7" />
+
+		</VerticalStackLayout>
+	</ScrollView>
+
+</ContentPage>

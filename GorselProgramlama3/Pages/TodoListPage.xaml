@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlama3.Pages.TodoListPage"
+             Title="Yapılacaklar">
+    <VerticalStackLayout Padding="12" Spacing="10">
+        <HorizontalStackLayout Spacing="10">
+            <Button Text="Ekle" Clicked="OnAddClicked"/>
+            <Button Text="Yenile" Clicked="OnRefreshClicked"/>
+            <ActivityIndicator x:Name="Busy" IsVisible="False" IsRunning="False" />
+        </HorizontalStackLayout>
+
+		<CollectionView x:Name="TodoListView"
+                SelectionMode="Single"
+                SelectionChanged="OnTodoSelected">
+
+			<CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame CornerRadius="14" Padding="10" Margin="0,6">
+                        <Grid ColumnDefinitions="30,*,Auto,Auto" ColumnSpacing="10">
+                            <CheckBox IsChecked="{Binding IsDone}" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="{Binding Title}" FontAttributes="Bold"/>
+                                <Label Text="{Binding Detail}" FontSize="12" Opacity="0.7"/>
+                                <Label Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}" FontSize="12" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="2" Text="Düzenle" Clicked="OnEditClicked"/>
+                            <Button Grid.Column="3" Text="Sil" Clicked="OnDeleteClicked"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

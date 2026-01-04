@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselProgramlama3.Pages.WeatherPage"
+             Title="Hava Durumu">
+    <VerticalStackLayout Padding="12" Spacing="10">
+        <HorizontalStackLayout Spacing="10">
+            <Entry x:Name="CityEntry" Placeholder="Şehir (örn: Bartın)" HorizontalOptions="FillAndExpand"/>
+            <Button Text="Ekle" Clicked="OnAddClicked"/>
+        </HorizontalStackLayout>
+
+        <CollectionView x:Name="CityList" SelectionMode="Single" SelectionChanged="OnCitySelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame CornerRadius="14" Padding="10" Margin="0,6">
+                        <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                            <Label Text="{Binding Name}" FontAttributes="Bold"/>
+                            <Button Grid.Column="1" Text="Sil" Clicked="OnDeleteClicked" />
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <WebView x:Name="MgmWeb" HeightRequest="380" />
+    </VerticalStackLayout>
+</ContentPage>

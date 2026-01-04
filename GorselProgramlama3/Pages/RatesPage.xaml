@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="GorselProgramlama3.Pages.RatesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Güncel Kurlar">
+
+    <VerticalStackLayout Padding="12" Spacing="10">
+
+        <!-- Başlık (tablo header) -->
+        <Border StrokeThickness="1"
+                Stroke="{AppThemeBinding Light=#E5E7EB, Dark=#243244}"
+                BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#111827}"
+                Padding="10"
+                StrokeShape="RoundRectangle 12">
+            <Grid ColumnDefinitions="2*,2*,2*,2*,Auto" ColumnSpacing="14">
+                <Label Text="Tür" FontAttributes="Bold"/>
+                <Label Grid.Column="1" Text="Alış" FontAttributes="Bold" HorizontalTextAlignment="End"/>
+                <Label Grid.Column="2" Text="Satış" FontAttributes="Bold" HorizontalTextAlignment="End"/>
+                <Label Grid.Column="3" Text="Fark" FontAttributes="Bold" HorizontalTextAlignment="End"/>
+                <Label Grid.Column="4" Text="Yön" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <ActivityIndicator x:Name="Busy" IsVisible="False" IsRunning="False" />
+
+        <CollectionView x:Name="RatesList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeThickness="1"
+                            Stroke="{AppThemeBinding Light=#E5E7EB, Dark=#243244}"
+                            BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#111827}"
+                            Padding="10"
+                            Margin="0,0,0,8"
+                            StrokeShape="RoundRectangle 12">
+                        <Grid ColumnDefinitions="2*,2*,2*,2*,Auto" ColumnSpacing="14">
+
+                            <Label Text="{Binding Type}" FontAttributes="Bold"/>
+
+                            <Label Grid.Column="1" Text="{Binding BuyText}" HorizontalTextAlignment="End"/>
+                            <Label Grid.Column="2" Text="{Binding SellText}" HorizontalTextAlignment="End"/>
+                            <Label Grid.Column="3" Text="{Binding DiffText}" HorizontalTextAlignment="End"/>
+
+                            <Label Grid.Column="4" Text="{Binding Arrow}" HorizontalTextAlignment="Center">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Arrow}" Value="↑">
+                                        <Setter Property="TextColor" Value="#22C55E"/>
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Arrow}" Value="↓">
+                                        <Setter Property="TextColor" Value="#EF4444"/>
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Arrow}" Value="→">
+                                        <Setter Property="TextColor" Value="{AppThemeBinding Light=#64748B, Dark=#94A3B8}"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>
